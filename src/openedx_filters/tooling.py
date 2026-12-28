@@ -100,8 +100,13 @@ class OpenEdxPublicFilter:
                     }
                 )
         """
-        filter_config = cls.get_filter_config()
+        return cls.parse_pipeline_configuration(cls.get_filter_config())
 
+    @staticmethod
+    def parse_pipeline_configuration(filter_config: dict | list | str) -> tuple[list[str], bool, dict[str, Any]]:
+        """
+        Normalize a filter setting without importing or running its pipeline steps.
+        """
         pipeline: list = []
         fail_silently: bool = True
         extra_config: dict = {}

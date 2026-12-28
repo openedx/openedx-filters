@@ -18,6 +18,29 @@ Configuration Formats
 | **Single Step Configuration**     | Single pipeline step string   | Always ``True``                   | Not allowed            |
 +-----------------------------------+-------------------------------+-----------------------------------+------------------------+
 
+Inspect the current configuration
+*********************************
+
+From the Django shell of the service you want to check, run the following commands.
+
+.. code-block:: python
+
+    import json
+    from openedx_filters.inspection import get_filter_report
+
+    print(json.dumps(get_filter_report(), indent=2))
+
+The report lists each built-in filter and each type in ``OPEN_EDX_FILTERS_CONFIG``.
+A filter with ``configured`` set to ``true`` and an empty ``pipeline`` has an explicit
+setting but no steps. A type with ``builtin`` set to ``false`` may belong to a plugin
+or indicate a typo.
+
+The report shows step paths in execution order and the effective ``fail_silently``
+flag. It omits extra options and does not import or run the steps. A listed path
+does not guarantee that the step is importable. If a pipeline contains a non-string
+step or the flag is not a boolean, the report raises a ``ValueError`` that identifies
+the filter without printing the invalid value.
+
 Detailed Examples
 *****************
 
